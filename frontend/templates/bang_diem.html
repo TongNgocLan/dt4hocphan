@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block noi_dung %}
+<div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-xl font-bold text-[#0f2557]">Bảng điểm &amp; GPA tích lũy</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 an_khi_in">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+                <button type="button" data-tab-bang-diem="chi_tiet" onclick="chuyen_tab_bang_diem('chi_tiet')"
+                    class="px-3.5 py-1.5 rounded-lg font-semibold bg-[#1e3a8a] text-white transition">
+                    Bảng điểm chi tiết
+                </button>
+                <button type="button" data-tab-bang-diem="cai_thien" onclick="chuyen_tab_bang_diem('cai_thien')"
+                    class="px-3.5 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition inline-flex items-center gap-1.5">
+                    <span>Gợi ý học cải thiện</span>
+                    <span id="huy_hieu_so_mon_cai_thien" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f97316] text-white">0</span>
+                </button>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                In bảng điểm
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="the_bento p-5">
+            <div class="text-xs text-slate-500">GPA tích lũy (Hệ 4)</div>
+            <div class="mt-2 flex items-baseline gap-2">
+                <span id="bd_gpa_tich_luy" class="text-3xl font-extrabold text-[#0f2557]">0.00</span>
+                <span id="bd_xep_loai" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1e3a8a]">-</span>
+            </div>
+        </div>
+        <div class="the_bento p-5">
+            <div class="text-xs text-slate-500">Xếp hạng trong ngành</div>
+            <div id="bd_thu_hang" class="mt-2 text-3xl font-extrabold text-[#1e3a8a]">-</div>
+        </div>
+        <div class="the_bento p-5">
+            <div class="text-xs text-slate-500">Tín chỉ tích lũy</div>
+            <div id="bd_tin_chi_dat" class="mt-2 text-3xl font-extrabold text-emerald-700">0</div>
+            <div class="mt-2 thanh_tien_do">
+                <div id="bd_thanh_tin_chi" class="thanh_tien_do_muc bg-emerald-600" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div class="the_bento p-5">
+            <div class="text-xs text-slate-500">Số học phần đạt</div>
+            <div id="bd_so_hoc_phan_dat" class="mt-2 text-3xl font-extrabold text-[#0f2557]">0</div>
+        </div>
+    </div>
+
+    <div id="khung_tab_bang_diem" class="the_bento p-5 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 an_khi_in">
+            <h2 class="text-sm font-bold text-[#0f2557]">Chi tiết điểm các học phần</h2>
+            <div class="flex flex-wrap items-end gap-3">
+                <div>
+                    <label for="loc_bd_hoc_ky" class="block text-[11px] font-semibold text-slate-600 mb-1">Lọc theo học kỳ</label>
+                    <select id="loc_bd_hoc_ky" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+                        <option value="">Tất cả học kỳ</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="loc_bd_ket_qua" class="block text-[11px] font-semibold text-slate-600 mb-1">Trạng thái kết quả</label>
+                    <select id="loc_bd_ket_qua" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+                        <option value="">Tất cả kết quả</option>
+                        <option value="DAT">Chỉ môn Đạt</option>
+                        <option value="CHUA_DAT">Chỉ môn Chưa đạt</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <th class="py-2.5 px-3">Học kỳ</th>
+                        <th class="py-2.5 px-3">Mã HP</th>
+                        <th class="py-2.5 px-3">Tên học phần</th>
+                        <th class="py-2.5 px-3 text-center">TC</th>
+                        <th class="py-2.5 px-3 text-center">Chuyên cần (20%)</th>
+                        <th class="py-2.5 px-3 text-center">Giữa kỳ (30%)</th>
+                        <th class="py-2.5 px-3 text-center">Cuối kỳ (50%)</th>
+                        <th class="py-2.5 px-3 text-center">Tổng kết</th>
+                        <th class="py-2.5 px-3 text-center">Điểm chữ (Hệ 4)</th>
+                        <th class="py-2.5 px-3 text-center">Kết quả</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_diem_chi_tiet_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="khung_tab_goi_y_cai_thien" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="the_bento p-5">
+                <div class="text-xs text-slate-500">Số môn nên cải thiện</div>
+                <div id="ct_so_mon" class="mt-2 text-2xl font-extrabold text-[#f97316]">0 môn</div>
+            </div>
+            <div class="the_bento p-5">
+                <div class="text-xs text-slate-500">Tổng tín chỉ cải thiện</div>
+                <div id="ct_tong_tc" class="mt-2 text-2xl font-extrabold text-[#0f2557]">0 tín chỉ</div>
+            </div>
+            <div class="the_bento p-5">
+                <div class="text-xs text-slate-500">GPA dự kiến nếu đạt điểm A</div>
+                <div id="ct_gpa_du_kien" class="mt-2 text-2xl font-extrabold text-emerald-700">0.00</div>
+            </div>
+        </div>
+
+        <div class="the_bento p-5 space-y-3">
+            <h2 class="text-sm font-bold text-[#0f2557]">Danh sách môn gợi ý học lại / cải thiện điểm</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="py-2.5 px-3">Mức ưu tiên</th>
+                            <th class="py-2.5 px-3">Mã HP</th>
+                            <th class="py-2.5 px-3">Tên học phần</th>
+                            <th class="py-2.5 px-3 text-center">Tín chỉ</th>
+                            <th class="py-2.5 px-3 text-center">Điểm hiện tại</th>
+                            <th class="py-2.5 px-3 text-center">Tăng GPA dự kiến</th>
+                            <th class="py-2.5 px-3">Đề xuất</th>
+                            <th class="py-2.5 px-3 text-right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bang_goi_y_cai_thien_body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_rieng %}
+<script src="{% static 'js/xu_ly_dang_ky.js' %}?v=20261207d"></script>
+{% endblock %}

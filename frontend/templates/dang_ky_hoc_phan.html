@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block noi_dung %}
+<div class="space-y-5">
+    <div class="the_bento p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-xl font-bold text-[#0f2557]">Đăng ký học phần</h1>
+            </div>
+            <div class="w-full sm:w-72 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="flex items-center justify-between text-xs font-semibold text-[#0f2557]">
+                    <span>Tín chỉ kỳ này</span>
+                    <span id="kpi_tin_chi">0/24</span>
+                </div>
+                <div class="mt-2 thanh_tien_do">
+                    <div id="kpi_thanh_tin_chi" class="thanh_tien_do_muc bg-[#1e3a8a]" style="width: 0%;"></div>
+                </div>
+                <div id="kpi_mo_ta_tin_chi" class="mt-1.5 text-[11px] text-slate-500">Còn có thể đăng ký thêm</div>
+            </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <button type="button" data-loc-tab="tat_ca" onclick="dat_tab_loc_dk('tat_ca')" class="px-3 py-1.5 rounded-full font-semibold bg-[#1e3a8a] text-white">Tất cả (<span id="dem_tat_ca">0</span>)</button>
+                    <button type="button" data-loc-tab="du_dieu_kien" onclick="dat_tab_loc_dk('du_dieu_kien')" class="px-3 py-1.5 rounded-full font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Đủ điều kiện (<span id="dem_du_dk">0</span>)</button>
+                    <button type="button" data-loc-tab="da_dang_ky" onclick="dat_tab_loc_dk('da_dang_ky')" class="px-3 py-1.5 rounded-full font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Đã đăng ký (<span id="dem_da_dk">0</span>)</button>
+                    <button type="button" data-loc-tab="sap_het_cho" onclick="dat_tab_loc_dk('sap_het_cho')" class="px-3 py-1.5 rounded-full font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Sắp hết chỗ (<span id="dem_sap_het">0</span>)</button>
+                    <button type="button" data-loc-tab="chua_du_dk" onclick="dat_tab_loc_dk('chua_du_dk')" class="px-3 py-1.5 rounded-full font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Không thể ĐK (<span id="dem_chan">0</span>)</button>
+                </div>
+                <span id="tom_tat_ket_qua_loc_dk" class="text-[11px] font-medium text-slate-500"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50/80 border border-slate-200 rounded-xl p-3">
+                <div class="sm:col-span-5">
+                    <label for="loc_tu_khoa_dk" class="block text-[11px] font-semibold text-slate-600 mb-1">Tìm mã hoặc tên học phần</label>
+                    <input id="loc_tu_khoa_dk" type="search" placeholder="Nhập mã môn, mã lớp hoặc tên học phần..."
+                        class="w-full px-3 py-2 rounded-lg border border-[#e2e8f0] text-xs bg-white focus:outline-none focus:border-[#1e3a8a]">
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="loc_khoa_dang_ky" class="block text-[11px] font-semibold text-slate-600 mb-1">Khoa quản lý học phần</label>
+                    <select id="loc_khoa_dang_ky" class="w-full px-3 py-2 rounded-lg border border-[#e2e8f0] text-xs font-medium bg-white focus:outline-none focus:border-[#1e3a8a]">
+                        <option value="">Tất cả các khoa</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <label for="loc_thu_dang_ky" class="block text-[11px] font-semibold text-slate-600 mb-1">Lọc theo ngày học (Thứ)</label>
+                    <select id="loc_thu_dang_ky" class="w-full px-3 py-2 rounded-lg border border-[#e2e8f0] text-xs font-medium bg-white focus:outline-none focus:border-[#1e3a8a]">
+                        <option value="">Tất cả các ngày trong tuần</option>
+                        <option value="2">Thứ 2</option>
+                        <option value="3">Thứ 3</option>
+                        <option value="4">Thứ 4</option>
+                        <option value="5">Thứ 5</option>
+                        <option value="6">Thứ 6</option>
+                        <option value="7">Thứ 7</option>
+                        <option value="8">Chủ nhật</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-1 flex justify-end">
+                    <button type="button" onclick="dat_lai_bo_loc_dk()" title="Đặt lại bộ lọc"
+                        class="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                        Đặt lại
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div class="xl:col-span-8 the_bento p-5 an_khi_in">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            <th class="py-2.5 px-3">Học phần &amp; Lớp</th>
+                            <th class="py-2.5 px-3">Tín chỉ</th>
+                            <th class="py-2.5 px-3">Lịch &amp; Phòng học</th>
+                            <th class="py-2.5 px-3">Trạng thái &amp; Sĩ số</th>
+                            <th class="py-2.5 px-3 text-right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bang_lop_hoc_phan_body" data-che-do="day_du"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="xl:col-span-4 space-y-5 xl:sticky xl:top-20">
+            <div class="the_bento p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-[#0f2557]">Phiếu đăng ký học kỳ</h2>
+                        <p id="tom_tat_phieu_dk" class="text-[11px] text-slate-500">0 lớp · 0 tín chỉ</p>
+                    </div>
+                    <button type="button" onclick="window.print()" class="an_khi_in px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
+                        In phiếu ĐK
+                    </button>
+                </div>
+                <div id="danh_sach_phieu_dk" class="space-y-2 max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <div class="the_bento p-5 an_khi_in">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-sm font-bold text-[#0f2557]">Xem trước thời khóa biểu</h2>
+                </div>
+                <div id="luoi_tkb_bento"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="the_bento p-5 an_khi_in">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-[#0f2557]">Lịch sử đăng ký / hủy gần đây</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <th class="py-2 px-3">Mã lớp</th>
+                        <th class="py-2 px-3">Học phần</th>
+                        <th class="py-2 px-3 text-center">TC</th>
+                        <th class="py-2 px-3">Trạng thái</th>
+                        <th class="py-2 px-3">Thời gian</th>
+                        <th class="py-2 px-3">Ghi chú / Lý do hủy</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_lich_su_dang_ky_body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modal_chi_tiet_lop" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-2xl w-full p-6 shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h3 id="tieu_de_modal_chi_tiet" class="text-base font-bold text-[#0f2557]">Chi tiết lớp học phần</h3>
+                <p id="phu_de_modal_chi_tiet" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="document.getElementById('modal_chi_tiet_lop').classList.add('hidden')" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Đóng ✕</button>
+        </div>
+        <div id="mo_ta_modal_chi_tiet" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3 leading-relaxed"></div>
+        <div id="thong_tin_lich_modal" class="text-xs text-slate-700 space-y-1.5"></div>
+        <div id="chan_modal_chi_tiet" class="flex justify-end gap-2 pt-2 border-t border-slate-100"></div>
+    </div>
+</div>
+
+<div id="modal_xac_nhan_huy" class="hidden fixed inset-0 z-40 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
+        <h3 class="text-base font-bold text-[#0f2557]">Xác nhận hủy đăng ký học phần</h3>
+        <p id="noi_dung_xac_nhan_huy" class="text-xs text-slate-600 leading-relaxed"></p>
+        <div>
+            <label for="ly_do_huy_nhap" class="block text-xs font-semibold text-slate-700 mb-1">Lý do hủy học phần</label>
+            <input id="ly_do_huy_nhap" type="text" maxlength="255" placeholder="Ví dụ: Điều chỉnh kế hoạch học tập"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#1e3a8a]">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="dong_modal_xac_nhan_huy()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Giữ lại lớp</button>
+            <button id="nut_xac_nhan_huy_chot" type="button" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Xác nhận hủy</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_rieng %}
+<script src="{% static 'js/xu_ly_dang_ky.js' %}?v=20261207d"></script>
+{% endblock %}
