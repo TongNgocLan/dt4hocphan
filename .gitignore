@@ -1,0 +1,39 @@
+# Bien moi truong va bi mat
+.env
+.env.*
+!.env.example
+
+# Tap tin du lieu va sao luu SQL Server
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.trn
+
+# Python va moi truong ao
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend / build
+node_modules/
+dist/
+build/
+
+# Trinh soan thao va he dieu hanh
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Tep tinh va media Django
+backend/staticfiles/
+backend/media/
