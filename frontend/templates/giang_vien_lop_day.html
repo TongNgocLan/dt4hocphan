@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block noi_dung %}
+<div class="space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-xl font-bold text-[#0f2557]">Xin chào, {{ nguoi_dung.ho_ten }}</h1>
+            {% if nguoi_dung.giang_vien %}
+            <p class="text-xs text-slate-500 mt-0.5">
+                {{ nguoi_dung.giang_vien.ma_giang_vien }} · {{ nguoi_dung.giang_vien.hoc_vi }} · {{ nguoi_dung.giang_vien.khoa.ten_khoa }}
+            </p>
+            {% endif %}
+        </div>
+        <a href="/giang-vien/nhap-diem/" class="nut_chinh px-4 py-2 rounded-lg text-xs font-semibold">Nhập điểm sinh viên</a>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="the_bento p-5">
+            <div class="text-xs font-medium text-slate-500">Số lớp phụ trách kỳ này</div>
+            <div id="gv_kpi_so_lop" class="mt-2 text-3xl font-extrabold text-[#0f2557]">0</div>
+        </div>
+        <div class="the_bento p-5">
+            <div class="text-xs font-medium text-slate-500">Tổng sinh viên đang theo học</div>
+            <div id="gv_kpi_tong_sv" class="mt-2 text-3xl font-extrabold text-[#1e3a8a]">0</div>
+        </div>
+        <div class="the_bento p-5">
+            <div class="text-xs font-medium text-slate-500">Số buổi giảng dạy / tuần</div>
+            <div id="gv_kpi_so_buoi" class="mt-2 text-3xl font-extrabold text-[#f97316]">0</div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div class="xl:col-span-7 the_bento p-5 overflow-x-auto">
+            <h2 class="text-sm font-bold text-[#0f2557] mb-3">Danh sách lớp học phần giảng dạy</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <th class="py-2 px-3">Mã LHP</th>
+                        <th class="py-2 px-3">Học phần</th>
+                        <th class="py-2 px-3">Lịch &amp; Phòng</th>
+                        <th class="py-2 px-3 text-center">Sĩ số</th>
+                        <th class="py-2 px-3 text-center">Đã chấm</th>
+                        <th class="py-2 px-3 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_gv_lop_day_body"></tbody>
+            </table>
+        </div>
+
+        <div class="xl:col-span-5 the_bento p-5">
+            <h2 class="text-sm font-bold text-[#0f2557] mb-3">Lịch giảng dạy tuần</h2>
+            <div id="luoi_lich_day_gv"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts_rieng %}
+<script src="{% static 'js/xu_ly_giang_vien.js' %}?v=20261207c"></script>
+{% endblock %}
