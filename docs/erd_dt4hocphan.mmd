@@ -1,0 +1,191 @@
+erDiagram
+    khoa ||--o{ nganh_hoc : "quan_ly (1-n)"
+    khoa ||--o{ giang_vien : "truc_thuoc (1-n)"
+    khoa ||--o{ hoc_phan : "phu_trach (1-n)"
+
+    tai_khoan ||--o| sinh_vien : "phan_cap_1_1 (1-1)"
+    tai_khoan ||--o| giang_vien : "phan_cap_1_1 (1-1)"
+    tai_khoan ||--o{ ket_qua_hoc_tap : "nhap_va_duyet (1-n)"
+    tai_khoan ||--o{ nhat_ky_kiem_toan : "thuc_hien (1-n)"
+
+    nganh_hoc ||--o{ sinh_vien : "theo_hoc (1-n)"
+
+    hoc_phan ||--o{ tien_quyet : "mon_dich (n-n de_quy)"
+    hoc_phan ||--o{ tien_quyet : "mon_truoc (n-n de_quy)"
+    hoc_phan ||--o{ lop_hoc_phan : "mo_lop (1-n)"
+    hoc_ky ||--o{ lop_hoc_phan : "thuoc_ky (1-n)"
+    giang_vien ||--o{ lop_hoc_phan : "giang_day (1-n)"
+
+    lop_hoc_phan ||--|{ lich_hoc : "thuc_the_yeu (1-n CASCADE)"
+    phong_hoc ||--o{ lich_hoc : "su_dung (1-n)"
+
+    sinh_vien ||--o{ dang_ky_hoc_phan : "dang_ky (n-n)"
+    lop_hoc_phan ||--o{ dang_ky_hoc_phan : "duoc_dang_ky (n-n)"
+
+    dang_ky_hoc_phan ||--o| ket_qua_hoc_tap : "co_ket_qua (1-1 CASCADE)"
+
+    khoa {
+        bigint id PK
+        nvarchar ma_khoa UK
+        nvarchar ten_khoa UK
+        nvarchar email_lien_he
+        nvarchar so_dien_thoai
+        datetime2 ngay_tao
+    }
+
+    nganh_hoc {
+        bigint id PK
+        nvarchar ma_nganh UK
+        nvarchar ten_nganh
+        bigint khoa_id FK
+        smallint tong_tin_chi_yeu_cau
+    }
+
+    tai_khoan {
+        bigint id PK
+        nvarchar ten_dang_nhap UK
+        nvarchar mat_khau_bam
+        nvarchar email UK
+        nvarchar ho_ten
+        nvarchar so_dien_thoai
+        nvarchar vai_tro
+        bit dang_hoat_dong
+        datetime2 ngay_tao
+        datetime2 lan_dang_nhap_cuoi
+    }
+
+    sinh_vien {
+        bigint id PK
+        bigint tai_khoan_id FK,UK
+        nvarchar ma_sinh_vien UK
+        bigint nganh_hoc_id FK
+        nvarchar lop_hanh_chinh
+        smallint khoa_nhap_hoc
+        date ngay_sinh
+        nvarchar gioi_tinh
+        nvarchar trang_thai_hoc_tap
+    }
+
+    giang_vien {
+        bigint id PK
+        bigint tai_khoan_id FK,UK
+        nvarchar ma_giang_vien UK
+        bigint khoa_id FK
+        nvarchar hoc_vi
+        nvarchar chuyen_mon
+    }
+
+    hoc_phan {
+        bigint id PK
+        nvarchar ma_hoc_phan UK
+        nvarchar ten_hoc_phan
+        bigint khoa_id FK
+        smallint so_tin_chi
+        smallint so_tiet_ly_thuyet
+        smallint so_tiet_thuc_hanh
+        decimal trong_so_qua_trinh
+        nvarchar mo_ta
+        bit dang_ap_dung
+    }
+
+    tien_quyet {
+        bigint id PK
+        bigint hoc_phan_id FK
+        bigint hoc_phan_tien_quyet_id FK
+        nvarchar loai_rang_buoc
+        decimal diem_toi_thieu_dat
+    }
+
+    hoc_ky {
+        bigint id PK
+        nvarchar ma_hoc_ky UK
+        nvarchar ten_hoc_ky
+        smallint nam_hoc_bat_dau
+        smallint nam_hoc_ket_thuc
+        smallint thu_tu_hoc_ky
+        date ngay_bat_dau
+        date ngay_ket_thuc
+        datetime2 han_bat_dau_dang_ky
+        datetime2 han_ket_thuc_dang_ky
+        smallint so_tin_chi_toi_da
+        bit dang_mo_dang_ky
+    }
+
+    phong_hoc {
+        bigint id PK
+        nvarchar ma_phong UK
+        nvarchar toa_nha
+        smallint tang
+        smallint suc_chua
+        nvarchar loai_phong
+        bit dang_hoat_dong
+    }
+
+    lop_hoc_phan {
+        bigint id PK
+        nvarchar ma_lop_hoc_phan UK
+        bigint hoc_phan_id FK
+        bigint hoc_ky_id FK
+        bigint giang_vien_id FK
+        smallint si_so_toi_da
+        nvarchar trang_thai
+        datetime2 ngay_tao
+    }
+
+    lich_hoc {
+        bigint id PK
+        bigint lop_hoc_phan_id FK
+        smallint thu_tu_buoi
+        bigint phong_hoc_id FK
+        smallint thu_trong_tuan
+        smallint tiet_bat_dau
+        smallint tiet_ket_thuc
+        smallint tuan_bat_dau
+        smallint tuan_ket_thuc
+    }
+
+    dang_ky_hoc_phan {
+        bigint id PK
+        bigint sinh_vien_id FK
+        bigint lop_hoc_phan_id FK
+        datetime2 thoi_gian_dang_ky
+        nvarchar trang_thai
+        datetime2 thoi_gian_huy
+        nvarchar ly_do_huy
+    }
+
+    ket_qua_hoc_tap {
+        bigint id PK
+        bigint dang_ky_id FK,UK
+        decimal diem_chuyen_can
+        decimal diem_giua_ky
+        decimal diem_cuoi_ky
+        bigint nguoi_nhap_id FK
+        datetime2 ngay_cap_nhat
+        nvarchar trang_thai_duyet
+        bigint nguoi_duyet_id FK
+        datetime2 ngay_duyet
+        nvarchar ghi_chu
+    }
+
+    thang_diem {
+        bigint id PK
+        nvarchar diem_chu UK
+        decimal diem_toi_thieu
+        decimal diem_toi_da
+        decimal diem_he_4
+        bit dat_mon
+    }
+
+    nhat_ky_kiem_toan {
+        bigint id PK
+        bigint tai_khoan_id FK
+        nvarchar bang_tac_dong
+        bigint ban_ghi_id
+        nvarchar loai_hanh_dong
+        nvarchar trang_thai
+        nvarchar du_lieu_cu
+        nvarchar du_lieu_moi
+        nvarchar dia_chi_ip
+        datetime2 thoi_gian_thuc_hien
+    }

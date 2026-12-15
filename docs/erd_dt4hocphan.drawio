@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T15:00:00.000Z" agent="DT04-ERD" version="24.0.0">
+  <diagram id="erd_dt4hocphan" name="ERD DT04 - 15 Bang 3NF">
+    <mxGraphModel dx="1600" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t_khoa" value="khoa&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_khoa&#xa;UK ten_khoa&#xa;email_lien_he&#xa;so_dien_thoai&#xa;ngay_tao" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontStyle=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_nganh" value="nganh_hoc&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_nganh&#xa;ten_nganh&#xa;FK khoa_id&#xa;tong_tin_chi_yeu_cau" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="40" width="190" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_tk" value="tai_khoan&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ten_dang_nhap&#xa;mat_khau_bam&#xa;UK email&#xa;ho_ten&#xa;vai_tro&#xa;dang_hoat_dong&#xa;lan_dang_nhap_cuoi" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="30" width="190" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_sv" value="sinh_vien (1-1 tai_khoan)&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK,UK tai_khoan_id&#xa;UK ma_sinh_vien&#xa;FK nganh_hoc_id&#xa;lop_hanh_chinh&#xa;khoa_nhap_hoc&#xa;ngay_sinh / gioi_tinh&#xa;trang_thai_hoc_tap" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="240" width="200" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_gv" value="giang_vien (1-1 tai_khoan)&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK,UK tai_khoan_id&#xa;UK ma_giang_vien&#xa;FK khoa_id&#xa;hoc_vi&#xa;chuyen_mon" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="190" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_nk" value="nhat_ky_kiem_toan&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK tai_khoan_id&#xa;bang_tac_dong&#xa;ban_ghi_id&#xa;loai_hanh_dong&#xa;trang_thai&#xa;du_lieu_cu / moi&#xa;dia_chi_ip&#xa;thoi_gian_thuc_hien" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="30" width="200" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_hp" value="hoc_phan&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_hoc_phan&#xa;ten_hoc_phan&#xa;FK khoa_id&#xa;so_tin_chi&#xa;so_tiet_ly_thuyet / thuc_hanh&#xa;trong_so_qua_trinh&#xa;dang_ap_dung" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="210" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_tq" value="tien_quyet (n-n de quy)&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK hoc_phan_id&#xa;FK hoc_phan_tien_quyet_id&#xa;loai_rang_buoc&#xa;diem_toi_thieu_dat" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="210" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_hk" value="hoc_ky&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_hoc_ky&#xa;ten_hoc_ky&#xa;nam_hoc_bat_dau / ket_thuc&#xa;thu_tu_hoc_ky&#xa;han_bat_dau / ket_thuc_dk&#xa;so_tin_chi_toi_da&#xa;dang_mo_dang_ky" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="320" y="700" width="210" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_lhp" value="lop_hoc_phan&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_lop_hoc_phan&#xa;FK hoc_phan_id&#xa;FK hoc_ky_id&#xa;FK giang_vien_id&#xa;si_so_toi_da&#xa;trang_thai&#xa;ngay_tao" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="470" width="200" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_lh" value="lich_hoc (Thuc the yeu)&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK lop_hoc_phan_id&#xa;thu_tu_buoi&#xa;FK phong_hoc_id&#xa;thu_trong_tuan&#xa;tiet_bat_dau / ket_thuc&#xa;tuan_bat_dau / ket_thuc" style="shape=ext;double=1;rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="470" width="210" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_ph" value="phong_hoc&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK ma_phong&#xa;toa_nha / tang&#xa;suc_chua&#xa;loai_phong&#xa;dang_hoat_dong" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="700" width="200" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_dk" value="dang_ky_hoc_phan&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK sinh_vien_id&#xa;FK lop_hoc_phan_id&#xa;thoi_gian_dang_ky&#xa;trang_thai&#xa;thoi_gian_huy&#xa;ly_do_huy" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="250" width="200" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_kq" value="ket_qua_hoc_tap (1-1 DK)&#xa;----------------&#xa;PK id (BIGINT)&#xa;FK,UK dang_ky_id&#xa;diem_chuyen_can (0.2)&#xa;diem_giua_ky (0.3)&#xa;diem_cuoi_ky (0.5)&#xa;FK nguoi_nhap_id&#xa;trang_thai_duyet&#xa;FK nguoi_duyet_id / ngay_duyet" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="470" width="220" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_td" value="thang_diem (8 bac UTT)&#xa;----------------&#xa;PK id (BIGINT)&#xa;UK diem_chu (A..F)&#xa;diem_toi_thieu&#xa;diem_toi_da&#xa;diem_he_4&#xa;dat_mon" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#1e3a8a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="700" width="210" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_khoa" target="t_nganh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_khoa" target="t_hp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_khoa" target="t_gv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="1 : 1" style="endArrow=ERone;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_tk" target="t_sv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="1 : 1" style="endArrow=ERone;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_tk" target="t_gv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_tk" target="t_nk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_nganh" target="t_sv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="1 : n (de quy)" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_hp" target="t_tq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_hp" target="t_lhp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_hk" target="t_lhp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_gv" target="t_lhp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="1 : n (CASCADE)" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_lhp" target="t_lh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_ph" target="t_lh"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_sv" target="t_dk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e15" value="1 : n" style="endArrow=ERmany;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_lhp" target="t_dk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e16" value="1 : 1 (CASCADE)" style="endArrow=ERone;startArrow=ERone;html=1;rounded=1;" edge="1" parent="1" source="t_dk" target="t_kq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e17" value="quy doi khoang diem" style="dashed=1;endArrow=open;html=1;rounded=1;" edge="1" parent="1" source="t_kq" target="t_td"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
