@@ -27,14 +27,3 @@ Mỗi thành viên tự viết, commit, giải thích nhóm file SQL phụ trác
 | **Phan Duy Linh** | Chương 4 (Cài đặt Stored Procedure, xử lý lỗi & giao dịch, luồng duyệt điểm 2 cấp) | Giải thích 5 Stored Procedure, cơ chế khóa `WITH (UPDLOCK, ROWLOCK)`, quy tắc học lại từ điểm `C` trở xuống (`50008`), demo duyệt điểm 2 cấp & Câu 09–12 |
 | **Nguyễn Duy Mạnh** | Chương 5 (Truy vấn & Tối ưu chỉ mục), Chương 6 (Giao dịch, Đồng thời & Backup/Restore) | **Kịch bản bảo vệ 1 (DT04):** chạy 50 SV / 1 chỗ (`kiem_thu_dong_thoi_50_sv.py`), chạy `pytest` 18 ca, trình bày `STATISTICS IO/TIME` giảm >97,8% IO, diễn tập Backup/Restore `.bak` & Câu 17–20 |
 | **Nguyễn Tiến Lộc** | Chương 7 (Tích hợp ứng dụng ORM, API Swagger, Frontend, Docker) & dựng Video demo ≤ 7 phút | **Kịch bản bảo vệ 2 (DT04):** chạy CTE đệ quy chuỗi tiên quyết (`IT499`) trên SQL + Swagger + `/chuoi-tien-quyet/`, giải thích dữ liệu danh mục 8 bậc UTT, API & Câu 13–16 |
-
----
-
-## 3. Quy chuẩn đặt tên, chú thích & bảo mật
-
-1. **Đặt tên nghiệp vụ:** Sử dụng tiếng Việt không dấu `snake_case` (ví dụ: `dang_ky_hoc_phan`, `fn_lay_chuoi_tien_quyet`, `xu_ly_dang_ky.js`). Giữ nguyên tiếng Anh đối với tên/từ khóa chuẩn của framework và hệ thống (`models.py`, `views.py`, `docker-compose.yml`, `README.md`, `CONTRIBUTING.md`, `queries.sql`).
-2. **Quy tắc chú thích trong mã nguồn:** Trong toàn bộ file code (`.py`, `.sql`, `.html`, `.js`, `.css`), tuyệt đối không ghi tên thành viên và không viết khung tiêu đề giới thiệu ở đầu file; chỉ chú thích ngắn gọn logic xử lý.
-3. **Vệ sinh Git & Bảo mật:**
-   - Tuyệt đối không commit file `.env`, mật khẩu thật hoặc file backup `*.bak` / `*.mdf` / `*.ldf`.
-   - Mỗi thành viên dùng đúng tài khoản Git cá nhân, làm việc trên nhánh riêng (`feat/...`), tạo Pull Request có ít nhất 1 thành viên khác review rồi mới merge vào `main`.
-   - Chỉ gắn tag `final` sau khi toàn bộ 5 thành viên đã merge đủ code, tài liệu `docs/`, báo cáo PDF và slide bảo vệ.
