@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Cổng Đăng ký Học phần</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/giao_dien.css' %}?v=20261207c">
+</head>
+<body class="min-h-screen bg-[#f8fafc]">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <section class="w-full lg:w-[45%] nen_luoi_hoc_thuat text-white px-8 py-10 lg:px-12 lg:py-14 flex flex-col justify-between">
+            <div class="relative z-10 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-xs font-semibold tracking-wider uppercase text-blue-100">TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI</div>
+                </div>
+            </div>
+
+            <div class="relative z-10 my-10 lg:my-0">
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight uppercase">
+                    CỔNG ĐĂNG KÝ<br>HỌC PHẦN
+                </h1>
+                <p class="mt-3 text-base sm:text-lg font-medium text-[#f97316]">
+                    Hệ thống Quản lý Đào tạo &amp; Tín chỉ
+                </p>
+
+                <div class="mt-8 the_kinh_mo p-5 max-w-md">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-white text-[#0f2557] font-extrabold text-lg flex items-center justify-center shadow">
+                                4.0
+                            </div>
+                            <div>
+                                <div id="mo_ta_hoc_ky_login" class="text-xs text-blue-100 font-medium">HK2 · 2025-2026</div>
+                                <span id="nhan_trang_thai_cong_login" class="mt-1 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold nhan_cam">
+                                    Đang mở đăng ký
+                                </span>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-[#f97316]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 text-xs text-blue-200/75 flex items-center justify-between">
+                <span>Phiên bản DT04 · Django ORM &amp; T-SQL</span>
+                <a href="/api/docs/" class="underline hover:text-white">Tài liệu API Swagger</a>
+            </div>
+        </section>
+
+        <section class="w-full lg:w-[55%] bg-white px-6 py-10 sm:px-12 flex flex-col justify-between items-center">
+            <div class="w-full max-w-md my-auto">
+                <div class="text-center">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#0f2557]">Đăng nhập hệ thống</h2>
+                </div>
+
+                <div class="mt-7 p-1 bg-slate-100 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-1 border border-slate-200">
+                    <button type="button" data-vai-tro="SINH_VIEN" onclick="chon_vai_tro('SINH_VIEN')">Sinh viên</button>
+                    <button type="button" data-vai-tro="GIANG_VIEN" onclick="chon_vai_tro('GIANG_VIEN')">Giảng viên</button>
+                    <button type="button" data-vai-tro="BO_PHAN_DAO_TAO" onclick="chon_vai_tro('BO_PHAN_DAO_TAO')">Đào tạo</button>
+                    <button type="button" data-vai-tro="QUAN_TRI_VIEN" onclick="chon_vai_tro('QUAN_TRI_VIEN')">Quản trị</button>
+                </div>
+
+                <div id="thong_bao_loi_dang_nhap" class="hidden mt-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+                <form id="form_dang_nhap" class="mt-6 space-y-4">
+                    <div>
+                        <label for="ten_dang_nhap" class="block text-xs font-semibold text-slate-700 mb-1.5">Mã sinh viên / Tài khoản</label>
+                        <input id="ten_dang_nhap" type="text" autocomplete="username" required
+                            placeholder="Mã sinh viên / Tài khoản (vd: sv0002)"
+                            class="w-full px-4 py-3 rounded-full border border-[#e2e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/25 focus:border-[#1e3a8a]">
+                    </div>
+
+                    <div>
+                        <label for="mat_khau" class="block text-xs font-semibold text-slate-700 mb-1.5">Mật khẩu</label>
+                        <div class="relative">
+                            <input id="mat_khau" type="password" autocomplete="current-password" required
+                                placeholder="Nhập mật khẩu"
+                                class="w-full px-4 py-3 pr-16 rounded-full border border-[#e2e8f0] text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/25 focus:border-[#1e3a8a]">
+                            <button type="button" onclick="bat_tat_mat_khau()" id="bieu_tuong_mat"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-[#1e3a8a]">
+                                Hiện
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-slate-600 pt-1">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input id="ghi_nho_dang_nhap" type="checkbox" class="rounded border-slate-300 text-[#1e3a8a] focus:ring-[#1e3a8a]">
+                            <span>Ghi nhớ đăng nhập</span>
+                        </label>
+                        <a href="/api/docs/" class="text-[#1e3a8a] hover:underline font-medium">Swagger OpenAPI</a>
+                    </div>
+
+                    <button id="nut_dang_nhap" type="submit"
+                        class="w-full py-3 rounded-full text-sm font-semibold nut_chinh shadow-md">
+                        Đăng nhập
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-8 text-xs text-slate-400 flex items-center gap-4">
+                <span>Hỗ trợ kỹ thuật · Phòng Đào tạo</span>
+                <span>•</span>
+                <span>Bảo mật Argon2 &amp; JWT</span>
+            </div>
+        </section>
+    </div>
+
+    <script src="{% static 'js/dang_nhap.js' %}?v=20261207c"></script>
+</body>
+</html>
