@@ -1,0 +1,92 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dt4hocphan_sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "${MSSQL_PID:-Developer}"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Thieu MSSQL_SA_PASSWORD trong .env}"
+      MSSQL_COLLATION: "${MSSQL_COLLATION:-Vietnamese_CI_AS}"
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - du_lieu_sqlserver:/var/opt/mssql
+      - ./sql/backup:/var/opt/mssql/backup
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - mang_dt4hocphan
+
+  khoi_tao_csdl:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dt4hocphan_khoi_tao_csdl
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Thieu MSSQL_SA_PASSWORD trong .env}"
+    volumes:
+      - ./sql:/sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - "/opt/mssql-tools18/bin/sqlcmd -C -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -b -i /sql/migrations/000_khoi_tao_database.sql"
+    restart: "no"
+    networks:
+      - mang_dt4hocphan
+
+  backend:
+    build: ./backend
+    container_name: dt4hocphan_backend
+    restart: unless-stopped
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      khoi_tao_csdl:
+        condition: service_completed_successfully
+    environment:
+      DB_NAME: "${DB_NAME:-dt4hocphan}"
+      DB_HOST: "${DB_HOST:-sqlserver}"
+      DB_PORT: "${DB_PORT:-1433}"
+      # Su dung tai khoan ung dung rieng thay vi sa sau khi da cap quyen o sql/security
+      DB_USER: "${DB_USER:-dt4_app_user}"
+      DB_PASSWORD: "${DB_PASSWORD:?Thieu DB_PASSWORD trong .env}"
+      DB_ODBC_DRIVER: "${DB_ODBC_DRIVER:-ODBC Driver 18 for SQL Server}"
+      DB_TRUST_SERVER_CERTIFICATE: "${DB_TRUST_SERVER_CERTIFICATE:-yes}"
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:-dt4hocphan-dev-secret}"
+      DJANGO_DEBUG: "${DJANGO_DEBUG:-False}"
+      DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend,frontend}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+      - ./frontend:/frontend:ro
+      - ./sql:/sql:ro
+      - ./tests:/tests:ro
+    networks:
+      - mang_dt4hocphan
+
+  frontend:
+    build: ./frontend
+    container_name: dt4hocphan_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    volumes:
+      - ./frontend/static:/usr/share/nginx/html/static:ro
+    networks:
+      - mang_dt4hocphan
+
+volumes:
+  du_lieu_sqlserver: {}
+
+networks:
+  mang_dt4hocphan:
+    driver: bridge
