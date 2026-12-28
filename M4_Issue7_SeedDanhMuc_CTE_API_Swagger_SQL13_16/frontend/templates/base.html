@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tieu_de }} - Cổng Đăng ký Học phần</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/giao_dien.css' %}?v=20261207c">
+</head>
+<body class="min-h-screen bg-[#f8fafc] flex">
+    <aside id="thanh_ben_trai" class="hidden md:flex w-64 bg-[#0f2557] text-blue-100 flex-col justify-between shrink-0 min-h-screen">
+        <div>
+            <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-white text-[#0f2557] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    DT4
+                </div>
+                <div class="min-w-0">
+                    <div class="text-sm font-bold text-white truncate">ĐH Công Nghệ GTVT</div>
+                    <div class="text-[11px] text-blue-200/80 truncate">Cổng Đăng ký Học phần</div>
+                </div>
+            </div>
+
+            <nav class="p-3 space-y-1 text-sm">
+                {% if nguoi_dung.vai_tro == "SINH_VIEN" %}
+                <a href="/tong-quan/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'tong_quan' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Tổng quan</span>
+                </a>
+                <a href="/dang-ky-hoc-phan/" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'dang_ky_hoc_phan' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Đăng ký học phần</span>
+                    <span id="huy_hieu_so_lop_dk" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f97316] text-white">0</span>
+                </a>
+                <a href="/thoi-khoa-bieu/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'thoi_khoa_bieu' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Thời khóa biểu</span>
+                </a>
+                <a href="/bang-diem/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'bang_diem' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Bảng điểm &amp; GPA</span>
+                </a>
+                <a href="/chuoi-tien-quyet/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'chuoi_tien_quyet' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Chuỗi tiên quyết</span>
+                </a>
+                {% elif nguoi_dung.vai_tro == "GIANG_VIEN" %}
+                <a href="/giang-vien/lop-day/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'giang_vien_lop_day' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Lớp giảng dạy &amp; Lịch dạy</span>
+                </a>
+                <a href="/giang-vien/nhap-diem/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'giang_vien_nhap_diem' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Nhập điểm sinh viên</span>
+                </a>
+                {% elif nguoi_dung.vai_tro == "BO_PHAN_DAO_TAO" %}
+                <a href="/dao-tao/hoc-phan/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'dao_tao_hoc_phan' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Quản lý học phần</span>
+                </a>
+                <a href="/dao-tao/mo-lop/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'dao_tao_mo_lop' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Mở lớp &amp; Xếp lịch</span>
+                </a>
+                <a href="/dao-tao/nhap-diem/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'dao_tao_nhap_diem' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Duyệt điểm sinh viên</span>
+                </a>
+                <a href="/chuoi-tien-quyet/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'chuoi_tien_quyet' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Chuỗi tiên quyết</span>
+                </a>
+                {% elif nguoi_dung.vai_tro == "QUAN_TRI_VIEN" %}
+                <a href="/quan-tri/tai-khoan/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'quan_tri_tai_khoan' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Quản lý tài khoản</span>
+                </a>
+                <a href="/quan-tri/kiem-toan/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'quan_tri_kiem_toan' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Nhật ký kiểm toán (Audit Log)</span>
+                </a>
+                <a href="/quan-tri/thong-ke/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'quan_tri_thong_ke' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Thống kê hệ thống</span>
+                </a>
+                <a href="/chuoi-tien-quyet/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg hover:bg-white/10 transition {% if trang_hien_tai == 'chuoi_tien_quyet' %}muc_menu_hoat_dong{% endif %}">
+                    <span>Chuỗi tiên quyết</span>
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-white/10 text-xs space-y-2">
+            <a href="/api/docs/" target="_blank" class="block px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-blue-100 text-center font-medium">
+                Swagger OpenAPI
+            </a>
+            <button type="button" onclick="dang_xuat()" class="w-full px-3 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-100 font-semibold transition">
+                Đăng xuất
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+        <header class="bg-white border-b border-[#e2e8f0] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+            <div class="flex items-center gap-3 flex-1 min-w-[220px] max-w-lg">
+                <button type="button" onclick="document.getElementById('thanh_ben_trai').classList.toggle('hidden')"
+                    class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">
+                    Menu
+                </button>
+                <div class="relative flex-1">
+                    <input id="tim_kiem_topbar" type="search" placeholder="Tìm mã môn, tên học phần..."
+                        class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#e2e8f0] bg-slate-50 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/20 focus:border-[#1e3a8a]">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <select id="chon_hoc_ky_topbar" class="px-3 py-2 rounded-lg border border-[#e2e8f0] bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-[#1e3a8a]"></select>
+
+                <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
+                    <div class="w-8 h-8 rounded-full bg-[#1e3a8a] text-white text-xs font-bold flex items-center justify-center">
+                        {{ nguoi_dung.ho_ten|slice:":1"|upper }}
+                    </div>
+                    <div class="hidden sm:block text-right">
+                        <div class="text-xs font-semibold text-slate-800">{{ nguoi_dung.ho_ten }}</div>
+                        <div class="text-[11px] text-slate-500">
+                            {% if nguoi_dung.sinh_vien %}
+                                {{ nguoi_dung.sinh_vien.ma_sinh_vien }} · {{ nguoi_dung.sinh_vien.lop_hanh_chinh }}
+                            {% elif nguoi_dung.giang_vien %}
+                                Giảng viên · {{ nguoi_dung.giang_vien.ma_giang_vien }}
+                            {% elif nguoi_dung.vai_tro == "BO_PHAN_DAO_TAO" %}
+                                Cán bộ đào tạo
+                            {% elif nguoi_dung.vai_tro == "QUAN_TRI_VIEN" %}
+                                Quản trị viên
+                            {% else %}
+                                {{ nguoi_dung.vai_tro }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <button type="button" onclick="dang_xuat()" class="md:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100">
+                        Thoát
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="p-4 sm:p-6 flex-1">
+            {% block noi_dung %}{% endblock %}
+        </main>
+    </div>
+
+    <div id="vung_toast" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <div id="hop_thoai_loi" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="tieu_de_popup_loi" class="text-base font-bold text-red-700">Ràng buộc nghiệp vụ</h3>
+                <span id="ma_loi_popup" class="hidden px-2 py-0.5 rounded bg-red-100 text-red-700 text-[11px] font-semibold"></span>
+            </div>
+            <p id="noi_dung_popup_loi" class="mt-3 text-sm text-slate-700 leading-relaxed"></p>
+            <div class="mt-5 text-right">
+                <button id="nut_dong_popup_loi" type="button" class="nut_chinh px-4 py-2 rounded-lg text-xs font-semibold">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/chung.js' %}?v=20261207c"></script>
+    {% block scripts_rieng %}{% endblock %}
+</body>
+</html>
